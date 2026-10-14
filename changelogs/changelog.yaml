@@ -1,5 +1,16 @@
 ancestor: 2.20.0
 releases:
+  2.21.0:
+    changes:
+      release_summary: '| Release Date: 2026-05-18
+
+        | `Porting Guide <https://docs.ansible.com/ansible-core/2.21/porting_guides/porting_guide_core_2.21.html>`__
+
+        '
+    codename: The Rain Song
+    fragments:
+    - 2.21.0_summary.yaml
+    release_date: '2026-05-18'
   2.21.0b1:
     changes:
       breaking_changes:
@@ -612,3 +623,232 @@ releases:
     - core_ci_remote_alias.yml
     - rc_fail_inference.yml
     release_date: '2026-04-21'
+  2.21.0rc1:
+    changes:
+      bugfixes:
+      - git - use the branch configured in ``.gitmodules`` or the remote HEAD instead
+        of hardcoding ``master`` when ``track_submodules=yes`` (https://github.com/ansible/ansible/issues/77691).
+      release_summary: '| Release Date: 2026-04-28
+
+        | `Porting Guide <https://docs.ansible.com/ansible-core/2.21/porting_guides/porting_guide_core_2.21.html>`__
+
+        '
+    codename: The Rain Song
+    fragments:
+    - 2.21.0rc1_summary.yaml
+    - 77691-git-track-submodules-branch.yml
+    release_date: '2026-04-28'
+  2.21.1:
+    changes:
+      release_summary: '| Release Date: 2026-06-18
+
+        | `Porting Guide <https://docs.ansible.com/ansible-core/2.21/porting_guides/porting_guide_core_2.21.html>`__
+
+        '
+    codename: The Rain Song
+    fragments:
+    - 2.21.1_summary.yaml
+    release_date: '2026-06-18'
+  2.21.1rc1:
+    changes:
+      bugfixes:
+      - cli - handle empty value for PAGER (https://github.com/ansible/ansible/issues/86898).
+      - config - use correct key value for inject_invocation setting (https://github.com/ansible/ansible/issues/86999).
+      - free strategy - Fix ``IndexError`` when hosts become unreachable during playbook
+        execution (https://github.com/ansible/ansible/issues/87027).
+      - meta pseudo-action - Fixed callback args passed to ``v2_runner_on_skipped``
+        when any ``meta`` action was skipped by a ``when`` condition; added test coverage.
+        A previous regression caused the callback dispatch to be omitted and a warning
+        issued.
+      - module_utils sanitize_keys and remove_value functions now sort their input
+        to ensure matching subsets are always obscured.
+      - module_utils/basic.py - Fix ``AnsibleModule.run_command()`` to handle ``None``
+        return from non-blocking pipe reads (https://github.com/ansible/ansible/issues/86920).
+      - wait_for - use ``errno.ENOENT`` symbolic constant instead of hardcoded value
+        for improved code portability.
+      release_summary: '| Release Date: 2026-06-11
+
+        | `Porting Guide <https://docs.ansible.com/ansible-core/2.21/porting_guides/porting_guide_core_2.21.html>`__
+
+        '
+      security_fixes:
+      - ansible-galaxy install - Ensure role requirements are passed as positional
+        arguments to :command:`git clone`. Previously, a malicious role author could
+        inject arbitrary git configuration in role dependencies. (CVE-2026-11332)
+      - 'psrp - Do not log raw stdout/stderr on verbosity 5 when task has ``no_log:
+        true`` set'
+      - 'winrm - Do not log raw stdout/stderr on verbosity 5 when task has ``no_log:
+        true`` set'
+    codename: The Rain Song
+    fragments:
+    - 2.21.1rc1_summary.yaml
+    - 86920-fix-run-command-none-read.yml
+    - 87027-free-strategy-indexerror.yml
+    - 87087-wait_for-errno-constant.yml
+    - fix-cloning-malformed-role-requirements.yml
+    - inject_invocation.yml
+    - meta_skipped_callback_args.yml
+    - pager.yml
+    - sort_obfuscation.yml
+    - winrm-psrp-nolog.yml
+    release_date: '2026-06-11'
+  2.21.2:
+    changes:
+      release_summary: '| Release Date: 2026-07-13
+
+        | `Porting Guide <https://docs.ansible.com/ansible-core/2.21/porting_guides/porting_guide_core_2.21.html>`__
+
+        '
+    codename: The Rain Song
+    fragments:
+    - 2.21.2_summary.yaml
+    release_date: '2026-07-13'
+  2.21.2rc1:
+    changes:
+      bugfixes:
+      - encrypt - fix bcrypt salt string formatting on musl libc by ensuring it is
+        always zero-padded to 2 digits (https://github.com/ansible/ansible/issues/87180).
+      - parallel fact gathering - fix hang caused by corrupt async job files.
+      minor_changes:
+      - ansible-test - Added a timeout callback that dumps thread stacks when the
+        test execution deadline defined by ``ansible-test env --timeout`` is approaching.
+      - parallel fact gathering - the async wrapper now considers the timeout when
+        determining whether to kill the process running the module. Previously, a
+        5 second sleep occurred twice before checking if the job had remaining time.
+      release_summary: '| Release Date: 2026-07-06
+
+        | `Porting Guide <https://docs.ansible.com/ansible-core/2.21/porting_guides/porting_guide_core_2.21.html>`__
+
+        '
+    codename: The Rain Song
+    fragments:
+    - 2.21.2rc1_summary.yaml
+    - 87180-crypt-fixes.yml
+    - ansible-test-timeout-callback.yml
+    - fix-short-timeout-async-wrapper.yml
+    release_date: '2026-07-06'
+  2.21.3:
+    changes:
+      release_summary: '| Release Date: 2026-08-10
+
+        | `Porting Guide <https://docs.ansible.com/ansible-core/2.21/porting_guides/porting_guide_core_2.21.html>`__
+
+        '
+    codename: The Rain Song
+    fragments:
+    - 2.21.3_summary.yaml
+    release_date: '2026-08-10'
+  2.21.3rc1:
+    changes:
+      bugfixes:
+      - Add deprecation status to the tree and oneline callback DOCUMENTATION. (https://github.com/ansible/ansible/issues/87020)
+      - ansible-galaxy - Fix attempting to download the collection again if the response
+        from the server is shorter than expected, instead of failing due to the mismatched
+        artifact hash on the first attempt. (https://github.com/ansible/ansible/pull/86025)
+      - ansible-test - Fix target filtering to preserve user-specified versions that
+        are not in the completion configuration.
+      - collection loader - Fix the collection loader logic to correctly return Python
+        module when calling ``pkgutil.iter_modules`` with a package that is inside
+        a collection path and contains compiled Python extension modules.
+      - powershell exec_wrapper - fix handling when multiple pwsh executables match
+        by selecting the first result (https://github.com/ansible/ansible/issues/87228).
+      - rpm_key - ensure a trailing newline is present on PGP armor data before passing
+        it to librpm for parsing, fixing failures on systems where ``pgpParsePkts``
+        requires it (https://github.com/ansible/ansible/issues/87303).
+      release_summary: '| Release Date: 2026-08-03
+
+        | `Porting Guide <https://docs.ansible.com/ansible-core/2.21/porting_guides/porting_guide_core_2.21.html>`__
+
+        '
+    codename: The Rain Song
+    fragments:
+    - 2.21.3rc1_summary.yaml
+    - 87304-rpm_key-armor-trailing-newline.yml
+    - ansible-galaxy-retry-IncompleteRead-download.yml
+    - ansible-test-target-filtering.yml
+    - collection-loader-extensions.yml
+    - fix-tree-and-oneline-callback-deprecation.yml
+    - powershell-exec-wrapper-select-first.yml
+    release_date: '2026-08-03'
+  2.21.4:
+    changes:
+      release_summary: '| Release Date: 2026-09-08
+
+        | `Porting Guide <https://docs.ansible.com/ansible-core/2.21/porting_guides/porting_guide_core_2.21.html>`__
+
+        '
+    codename: The Rain Song
+    fragments:
+    - 2.21.4_summary.yaml
+    release_date: '2026-09-08'
+  2.21.4rc1:
+    changes:
+      bugfixes:
+      - apt_key module now masks authentication information in all displays and returns
+        of uri information.
+      - get_url module now masks authentication information in all displays and returns
+        of uri information.
+      - module_utils - ``mask_url`` now masks the password in URLs that contain a
+        password but no username, such as ``redis://:password@host``, instead of returning
+        them unmasked.
+      - module_utils.urls now all errors mask in line url authentication information.
+      - rpm_key module now masks authentication information in all displays and returns
+        of uri information.
+      - tempfile - reject prefix and suffix values that contain path components to
+        prevent path traversal.
+      - uri module now masks authentication information in all displays and returns
+        of uri information.
+      - url lookup now masks authentication information in all displays and returns
+        of uri information.
+      minor_changes:
+      - mask_url function in module_utils to allow for masking of auth data embedded
+        in urls.
+      release_summary: '| Release Date: 2026-08-31
+
+        | `Porting Guide <https://docs.ansible.com/ansible-core/2.21/porting_guides/porting_guide_core_2.21.html>`__
+
+        '
+    codename: The Rain Song
+    fragments:
+    - 2.21.4rc1_summary.yaml
+    - mask_inurl_auth.yml
+    - mask_url-password-auth.yml
+    - mask_url.yml
+    - tempfile-path-traversal.yml
+    release_date: '2026-08-31'
+  2.21.5:
+    changes:
+      release_summary: '| Release Date: 2026-10-05
+
+        | `Porting Guide <https://docs.ansible.com/ansible-core/2.21/porting_guides/porting_guide_core_2.21.html>`__
+
+        '
+    codename: The Rain Song
+    fragments:
+    - 2.21.5_summary.yaml
+    release_date: '2026-10-05'
+  2.21.5rc1:
+    changes:
+      bugfixes:
+      - ansible-connection - ensure that the connection persistent directory has private
+        permissions. This covers the corner case in which the preceding directories
+        do not exist or do not have private enough permissions.
+      - ansible-test - Do not fail the ``validate-modules`` sanity test when a plugin
+        documents an option with the ``secret`` key. The key is only honored by ansible-core
+        2.22 and later, where it masks the option value in output. It is ignored by
+        earlier versions, but is now accepted by the sanity test so a collection can
+        document it while still testing against those versions.
+      - dnf5 module - Set the dnf ``destdir`` configuration option from ``download_dir``
+        when ``download_only`` is true, as documented.
+      release_summary: '| Release Date: 2026-09-29
+
+        | `Porting Guide <https://docs.ansible.com/ansible-core/2.21/porting_guides/porting_guide_core_2.21.html>`__
+
+        '
+    codename: The Rain Song
+    fragments:
+    - 2.21.5rc1_summary.yaml
+    - ansible-test-validate-modules-secret.yml
+    - dnf5-download_dir-download_only.yml
+    - ensure_conn_cli_dir_perms.yml
+    release_date: '2026-09-29'
